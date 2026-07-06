@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO-G LABS | Cyberpunk Streetwear Store</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Outfit:wght@200;400;600&display=swap" rel="stylesheet">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Matter.js Physics Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body>
+    <!-- Background Canvas Layer for Physics debugging/glow particles -->
+    <div id="physics-container"></div>
+
+    <div class="app-wrapper">
+        <!-- Minimalist Glowing Navbar -->
+        <header class="navbar physics-element" id="nav-header">
+            <div class="logo">ZERO-G LABS</div>
+            <nav class="nav-links">
+                <a href="#" class="active">Catalog</a>
+                <a href="#">Dimension</a>
+                <a href="#">Archives</a>
+            </nav>
+            <div class="cart-status">BAG [0]</div>
+        </header>
+
+        <!-- Brand Hero Headline -->
+        <section class="hero-section physics-element" id="hero-title">
+            <div class="cyber-badge">COLLECTION ALPHA // STABILIZED</div>
+            <h1>ENGINEERED OUTLINES</h1>
+            <p class="tagline">Structured streetwear crafted for orbital drift and zero-gravity silhouettes.</p>
+        </section>
+
+        <!-- Product Cards Grid -->
+        <main class="catalog-grid" id="catalog-container">
+            <!-- Nebula Hoodie -->
+            <div class="product-card physics-element" id="card-1">
+                <div class="product-visual" style="background: linear-gradient(135deg, #1f1a3a 0%, #0c0813 100%);">
+                    <div class="card-glow"></div>
+                    <div class="product-sku">SKU-001 // NEBULA</div>
+                    <div class="product-image-placeholder">NEBULA HOODIE</div>
+                    <div class="weight-tag">500GSM COTTON</div>
+                </div>
+                <div class="product-info">
+                    <div class="card-header-row">
+                        <h3>Nebula Hoodie</h3>
+                        <span class="price">$180</span>
+                    </div>
+                    <p class="description">Heavy boxy hoodie with high-density purple screen printed details.</p>
+                    <div class="card-footer-row">
+                        <span class="status-tag status-limited">Limited Quantity</span>
+                        <button class="add-to-bag-btn" onclick="addToBag('Nebula Hoodie')">Secure</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orbit Cargoes -->
+            <div class="product-card physics-element" id="card-2">
+                <div class="product-visual" style="background: linear-gradient(135deg, #1b262c 0%, #0f172a 100%);">
+                    <div class="card-glow"></div>
+                    <div class="product-sku">SKU-002 // ORBITAL</div>
+                    <div class="product-image-placeholder">ORBIT CARGOES</div>
+                    <div class="weight-tag">TACTICAL NYLON</div>
+                </div>
+                <div class="product-info">
+                    <div class="card-header-row">
+                        <h3>Orbit Cargoes</h3>
+                        <span class="price">$240</span>
+                    </div>
+                    <p class="description">Water-resistant cargoes with quick-release modular straps and hardware.</p>
+                    <div class="card-footer-row">
+                        <span class="status-tag status-instock">In Stock</span>
+                        <button class="add-to-bag-btn" onclick="addToBag('Orbit Cargoes')">Secure</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cosmic Beanie -->
+            <div class="product-card physics-element" id="card-3">
+                <div class="product-visual" style="background: linear-gradient(135deg, #2c3531 0%, #111e1c 100%);">
+                    <div class="card-glow"></div>
+                    <div class="product-sku">SKU-003 // MERINO</div>
+                    <div class="product-image-placeholder">COSMIC BEANIE</div>
+                    <div class="weight-tag">MERINO WOOL</div>
+                </div>
+                <div class="product-info">
+                    <div class="card-header-row">
+                        <h3>Cosmic Beanie</h3>
+                        <span class="price">$65</span>
+                    </div>
+                    <p class="description">Double knit merino wool beanie woven with reflective silver coordinates.</p>
+                    <div class="card-footer-row">
+                        <span class="status-tag status-instock">In Stock</span>
+                        <button class="add-to-bag-btn" onclick="addToBag('Cosmic Beanie')">Secure</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Pinned AI Stylist Agent Sidebar ("Orbit") -->
+    <div class="stylist-chat-panel" id="chat-panel">
+        <div class="chat-header">
+            <div class="chat-agent-info">
+                <div class="agent-avatar"></div>
+                <div>
+                    <h4>ORBIT</h4>
+                    <span class="agent-status">Styling Coordinator</span>
+                </div>
+            </div>
+            <button class="chat-close-btn" id="chat-toggle-btn">&times;</button>
+        </div>
+        <div class="chat-body" id="chat-messages">
+            <div class="message message-bot">
+                <span class="message-sender">[ORBIT]</span>
+                <p>Welcome to ZERO-G LABS matrix. I am Orbit, your styling coordinator. What silhouette are we styling today?</p>
+            </div>
+        </div>
+        <form class="chat-input-area" id="chat-form">
+            <input type="text" id="chat-input" placeholder="Query silhouette styling..." autocomplete="off">
+            <button type="submit" class="chat-send-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </form>
+    </div>
+
+    <!-- Floating Chat Open Widget -->
+    <button class="floating-chat-trigger" id="chat-trigger" aria-label="Open styling chatbot">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span>Orbit Agent</span>
+    </button>
+
+    <!-- Floating Neon Toggle Control (BREAK REALITY) -->
+    <div class="toggle-control-container">
+        <button class="toggle-reality-btn" id="reality-toggle-btn">
+            BREAK REALITY <span id="toggle-status-label">[OFF]</span>
+        </button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
